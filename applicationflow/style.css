@@ -1,0 +1,847 @@
+/* ============================================
+   BLF APP FLOW — PREMIUM STYLESHEET
+   Theme: Dark Emerald Luxury + Glassmorphism
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-dark:      #080f0c;
+    --brand-mid:       #014d33;
+    --brand-accent:    #00d47e;
+    --brand-glow:      #43cea2;
+    --brand-gold:      #f0c040;
+    --glass-bg:        rgba(255, 255, 255, 0.04);
+    --glass-border:    rgba(255, 255, 255, 0.10);
+    /* Info card — dark glass */
+    --info-bg-start:   #0b211a;
+    --info-bg-end:     #071510;
+    --info-border:     rgba(0, 212, 126, 0.20);
+    --info-text:       rgba(255, 255, 255, 0.92);
+    --info-sub-text:   rgba(255, 255, 255, 0.56);
+    /* Lighter shadows for bright background */
+    --shadow-strong:   0 16px 48px rgba(0, 60, 30, 0.14), 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-card:     0 10px 36px rgba(0, 60, 30, 0.13), 0 2px 8px  rgba(0, 0, 0, 0.06);
+    --radius-xl:       28px;
+    --radius-lg:       20px;
+    --transition:      all 0.38s cubic-bezier(.25,.8,.25,1);
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Smooth overscroll — no rubber-band bounce jank */
+    overscroll-behavior: none;
+    /* Zoom is controlled by the header toggle button (125% / 150%) */
+}
+
+/* ── Custom Scrollbar — slim & branded ── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 60, 30, 0.06);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00d47e, #014d33);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #43cea2, #00d47e);
+}
+
+/* Firefox scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #00d47e rgba(0, 60, 30, 0.06);
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    /* Bright, airy professional background */
+    background-color: #f2f8f5;
+    background-image:
+        /* Top-left mint bloom */
+        radial-gradient(ellipse 65% 50% at -5% 0%,   rgba(0, 180, 100, 0.12) 0%, transparent 65%),
+        /* Top-right teal wash */
+        radial-gradient(ellipse 55% 45% at 105% 0%,  rgba(0, 150, 120, 0.08) 0%, transparent 60%),
+        /* Center soft emerald glow */
+        radial-gradient(ellipse 85% 55% at 50% 45%,  rgba(0, 180, 100, 0.07) 0%, transparent 75%),
+        /* Bottom-right soft green */
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(0, 160, 90, 0.10) 0%, transparent 55%),
+        /* Clean white-to-mint base */
+        linear-gradient(170deg, #ffffff 0%, #eef7f2 50%, #e8f5ef 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #0d2b1e;
+    overflow-x: hidden;
+}
+
+/* ── Business Networking Pattern Overlay ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    /*
+     * Layer 1: Network nodes — circles at every grid intersection
+     * Layer 2: NE diagonal connection lines
+     * Layer 3: NW diagonal connection lines
+     * Layer 4: Smaller offset nodes for depth
+    */
+    background-image:
+        /* Primary nodes */
+        radial-gradient(circle, rgba(0, 140, 80, 0.20) 2.5px, transparent 2.5px),
+        /* NE–SW diagonal connections */
+        repeating-linear-gradient(
+            52deg,
+            rgba(0, 140, 80, 0.08) 0px,
+            rgba(0, 140, 80, 0.08) 1px,
+            transparent 1px,
+            transparent 72px
+        ),
+        /* NW–SE diagonal connections */
+        repeating-linear-gradient(
+            -52deg,
+            rgba(0, 140, 80, 0.06) 0px,
+            rgba(0, 140, 80, 0.06) 1px,
+            transparent 1px,
+            transparent 72px
+        ),
+        /* Secondary offset micro-nodes for realism */
+        radial-gradient(circle, rgba(0, 180, 100, 0.12) 1.5px, transparent 1.5px);
+    background-size:
+        72px 72px,           /* primary nodes grid  */
+        72px 72px,           /* NE lines tile       */
+        72px 72px,           /* NW lines tile       */
+        36px 36px;           /* secondary mini-nodes */
+    background-position:
+        0 0,
+        0 0,
+        0 0,
+        18px 18px;           /* offset secondary   */
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Page wrapper ── */
+.page-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 0 24px 80px;    /* side padding keeps content off viewport edges */
+}
+
+
+/* ── Hero Content Header ── */
+.content-header {
+    max-width: 1520px;       /* matches page-group width */
+    margin: 2rem auto 2rem;
+    padding: 2rem 3rem;
+    /* Clean bright white panel */
+    background: #ffffff;
+    border-radius: var(--radius-xl);
+    text-align: center;
+    border: 1px solid rgba(0, 160, 90, 0.18);
+    box-shadow:
+        0 4px 24px rgba(0, 80, 40, 0.10),
+        0 1px  6px rgba(0,  0,  0, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top green accent bar */
+.content-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 5%, #00d47e 40%, #43cea2 60%, transparent 95%);
+    border-radius: 4px 4px 0 0;
+    pointer-events: none;
+}
+
+.content-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* Dark green gradient text on white background */
+    background: linear-gradient(90deg, #014d33 0%, #00c97a 50%, #014d33 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.content-header .subtitle {
+    margin-top: 0.6rem;
+    color: rgba(0, 60, 30, 0.55);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE GROUP — Outer box wrapping all sections
+   of one page (Dashboard, Reports, etc.)
+   ══════════════════════════════════════════════ */
+.page-group {
+    max-width: 1520px;
+    margin: 0 auto 32px;
+    padding: 22px 16px 28px;
+    /* Clean white-glass outer box */
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 40px;
+    border: 1px solid rgba(0, 160, 90, 0.14);
+    box-shadow:
+        0 6px 32px rgba(0, 80, 40, 0.10),
+        0 1px  8px rgba(0,  0,  0, 0.05),
+        0 0   0 1px rgba(255, 255, 255, 0.7) inset;
+    /* Left emerald accent line */
+    border-left: 4px solid #00d47e;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faint top-right corner glow */
+.page-group::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(0, 212, 126, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ── Group Header: icon + title + count badge ── */
+.page-group-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 160, 90, 0.12);
+}
+
+.page-group-icon {
+    font-size: 2rem;
+    color: #00d47e;
+    line-height: 1;
+    filter: drop-shadow(0 0 8px rgba(0, 212, 126, 0.4));
+    flex-shrink: 0;
+}
+
+.page-group-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #012a1a;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    /* Override any inherited gradient clip */
+    background: none;
+    -webkit-text-fill-color: #012a1a;
+}
+
+.page-group-sub {
+    font-size: 0.8rem;
+    color: rgba(0, 60, 30, 0.50);
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+}
+
+.page-group-count {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(0,212,126,0.12), rgba(0,212,126,0.06));
+    border: 1px solid rgba(0, 212, 126, 0.28);
+    color: #009b5a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+}
+
+/* ── Section counter badges ── */
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #00c97a22, #43cea208);
+    border: 1px solid rgba(0,201,122,0.3);
+    color: var(--brand-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+/* ── Main Container ── */
+.main-container {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ── Dashboard Row — Section Wrapper Box ── */
+.dashboard-row {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 36px;
+    align-items: stretch;
+    animation: fadeSlideUp 0.5s ease both;
+    /* ★ Section background box — mid-tone emerald glass panel */
+    background: linear-gradient(145deg,
+        rgba(14, 55, 36, 0.78) 0%,
+        rgba(9,  38, 24, 0.82) 100%);
+    /* Removed backdrop-filter: blur — stacking 6 blurs causes scroll flicker */
+    border: 1px solid rgba(0, 210, 130, 0.22);
+    border-radius: 36px;
+    padding: 24px;
+    box-shadow:
+        0 8px 36px rgba(0, 0, 0, 0.28),
+        0 2px  8px rgba(0, 0, 0, 0.18),
+        0 0   0 1px rgba(0, 200, 120, 0.06) inset;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.dashboard-row:nth-child(1)  { animation-delay: 0.05s; }
+.dashboard-row:nth-child(2)  { animation-delay: 0.12s; }
+.dashboard-row:nth-child(3)  { animation-delay: 0.19s; }
+.dashboard-row:nth-child(4)  { animation-delay: 0.26s; }
+.dashboard-row:nth-child(5)  { animation-delay: 0.33s; }
+.dashboard-row:nth-child(6)  { animation-delay: 0.40s; }
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Zigzag alternation */
+.dashboard-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* ── Screenshot Card ── */
+.card-screenshot {
+    flex: 0 0 47%;          /* reduced to give info card more room */
+    background: rgba(240, 250, 245, 0.6);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 80, 40, 0.12);
+    border: 1px solid rgba(0, 120, 70, 0.12);
+    position: relative;
+    transition: var(--transition);
+    /* Image is fully centered (horiz + vert) inside the card */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Inner padding so image floats, not edge-to-edge */
+    padding: 20px;
+}
+
+.card-screenshot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,201,122,0.0) 60%, rgba(0,201,122,0.08) 100%);
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.card-screenshot img {
+    /* Centered, rounded, full visible image */
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    transition: transform 0.5s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ══════════════════════════════════════════
+   INFO CARD — Dark Glass Luxury Panel
+   Visually OPPOSITE to the bright screenshot
+   ══════════════════════════════════════════ */
+.card-info {
+    flex: 1 1 0;
+    align-self: stretch;
+    padding: 46px 44px;
+    border-radius: var(--radius-xl);
+    /* Deep dark glass with emerald depth */
+    background:
+        linear-gradient(145deg,
+            rgba(11, 33, 26, 0.98) 0%,
+            rgba(5, 18, 12, 0.99) 100%);
+    border: 1px solid rgba(0, 212, 126, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: var(--transition);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0  0  0 1px rgba(0, 0, 0, 0.5) inset,
+        0  1px 0 rgba(255,255,255,0.05) inset;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Corner glow — top right */
+.card-info::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle,
+        rgba(0, 212, 126, 0.14) 0%,
+        transparent 68%);
+    pointer-events: none;
+}
+
+/* Corner glow — bottom left */
+.card-info::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle,
+        rgba(0, 80, 50, 0.22) 0%,
+        transparent 65%);
+    pointer-events: none;
+}
+
+/* Section badge — lighter toned for dark bg */
+.card-info .section-badge {
+    background: rgba(0, 212, 126, 0.10);
+    border: 1px solid rgba(0, 212, 126, 0.28);
+    color: #4dffa8;
+}
+
+/* Heading — bright white with gradient shimmer */
+.card-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+    background: linear-gradient(100deg, #ffffff 30%, #a8ffe0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-info h3 .accent-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--brand-accent);
+    border-radius: 50%;
+    margin-left: 6px;
+    vertical-align: middle;
+    /* dot needs its own color, override the parent gradient clip */
+    -webkit-text-fill-color: initial;
+    background-clip: initial;
+    box-shadow: 0 0 8px rgba(0, 212, 126, 0.7);
+}
+
+/* Animated gradient divider */
+.card-info .divider {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, #00d47e, #43cea2, #00d47e);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    margin-bottom: 26px;
+    animation: shimmer-bar 3s linear infinite;
+}
+
+@keyframes shimmer-bar {
+    0%   { background-position: 0%   center; }
+    100% { background-position: 200% center; }
+}
+
+/* ── Bullet Points — light on dark ── */
+.points-list {
+    list-style: none;
+    padding: 0;
+}
+
+.points-list li {
+    position: relative;
+    padding: 11px 14px 11px 48px;
+    margin-bottom: 10px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.97rem;
+    font-weight: 400;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.points-list li:hover {
+    background: rgba(0, 212, 126, 0.09);
+    border-left-color: var(--brand-accent);
+    border-color: rgba(0, 212, 126, 0.18);
+    color: rgba(255, 255, 255, 0.95);
+    transform: translateX(5px);
+}
+
+.points-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00d47e;
+    font-size: 0.78rem;
+    text-shadow: 0 0 8px rgba(0, 212, 126, 0.6);
+}
+
+/* ── Hover: lift the entire section box ── */
+.dashboard-row:hover {
+    will-change: transform;       /* GPU only on interaction, not scroll */
+    box-shadow:
+        0 16px 52px rgba(0, 0, 0, 0.40),
+        0  4px 14px rgba(0, 0, 0, 0.22),
+        0  0   0 1px rgba(0, 212, 126, 0.18) inset;
+    border-color: rgba(0, 212, 126, 0.30);
+    transform: translateY(-4px);
+}
+
+.dashboard-row:hover .card-screenshot img {
+    transform: scale(1.03);
+}
+
+.dashboard-row:hover .card-info {
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 212, 126, 0.22) inset;
+    border-color: rgba(0, 212, 126, 0.38);
+}
+
+/* ══════════════════════════════════════════════
+   CLOSING SECTION — Dark Glass Thank You Block
+   ══════════════════════════════════════════════ */
+.closing-section {
+    max-width: 1520px;
+    margin: 30px auto 60px;
+    padding: 60px 40px;
+    background: linear-gradient(145deg, rgba(8, 28, 18, 0.95), rgba(4, 15, 10, 0.98));
+    border-radius: 40px;
+    border: 1px solid rgba(0, 212, 126, 0.20);
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faint gradient mesh behind the text */
+.closing-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(0, 212, 126, 0.12), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(0, 150, 90, 0.10), transparent 50%);
+    pointer-events: none;
+}
+
+.closing-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.closing-glow-line {
+    width: 60px;
+    height: 4px;
+    background: #00d47e;
+    margin: 0 auto 28px;
+    border-radius: 4px;
+    box-shadow: 0 0 16px rgba(0, 212, 126, 0.8);
+}
+
+.closing-icon {
+    font-size: 2rem;
+    color: #43cea2;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 12px rgba(67, 206, 162, 0.5));
+}
+
+.closing-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.closing-sub {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.closing-sub strong {
+    color: #43cea2;
+    font-weight: 600;
+}
+
+/* Stats Row */
+.closing-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.closing-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.closing-stat-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #00d47e;
+    line-height: 1;
+}
+
+.closing-stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+.closing-stat-sep {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ══════════════════════════════════════════════
+   PREMIUM FOOTER
+   ══════════════════════════════════════════════ */
+.page-footer {
+    padding: 0 24px 40px;
+    margin-top: 8px;
+}
+
+/* ── Top shimmer divider line ── */
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 180, 100, 0.20) 15%,
+        #00d47e 40%,
+        #43cea2 60%,
+        rgba(0, 180, 100, 0.20) 85%,
+        transparent 100%
+    );
+    margin-bottom: 28px;
+    border-radius: 2px;
+}
+
+/* ── Inner row ── */
+.footer-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* ── Left — copyright ── */
+.footer-copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(0, 60, 30, 0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.3px;
+}
+
+.footer-logo-mark {
+    font-size: 1.2rem;
+    color: #00d47e;
+    filter: drop-shadow(0 0 6px rgba(0,212,126,0.40));
+}
+
+.footer-copy strong {
+    color: rgba(0, 50, 25, 0.80);
+    font-weight: 600;
+}
+
+/* ── Right — credit ── */
+.footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-credit-label {
+    font-size: 0.78rem;
+    color: rgba(0, 60, 30, 0.45);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* The clickable pill button */
+.footer-credit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg,
+        rgba(0, 212, 126, 0.10) 0%,
+        rgba(0, 180, 100, 0.06) 100%);
+    border: 1px solid rgba(0, 212, 126, 0.30);
+    color: #009b5a;
+    font-size: 0.80rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 7px 16px 7px 12px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.28s ease;
+    white-space: nowrap;
+}
+
+.footer-credit-btn:hover {
+    background: linear-gradient(135deg,
+        rgba(0, 212, 126, 0.20) 0%,
+        rgba(0, 180, 100, 0.13) 100%);
+    border-color: rgba(0, 212, 126, 0.55);
+    color: #007a46;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 126, 0.20);
+}
+
+.footer-credit-dot {
+    width: 7px;
+    height: 7px;
+    background: #00d47e;
+    border-radius: 50%;
+    box-shadow: 0 0 7px #00d47e;
+    animation: pulse-dot 2s ease infinite;
+    flex-shrink: 0;
+}
+
+.footer-credit-arrow {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-credit-btn:hover .footer-credit-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+
+/* ── Responsive: stack on mobile ── */
+@media (max-width: 600px) {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 980px) {
+    .dashboard-row,
+    .dashboard-row:nth-child(even) {
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    /* Reset the fixed 55% width when stacking vertically */
+    .card-screenshot {
+        flex: none;
+        width: 100%;
+    }
+
+    .card-info {
+        flex: none;
+        width: 100%;
+        align-self: auto;
+        padding: 34px 28px;
+    }
+
+    .content-header h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .content-header {
+        padding: 2rem 1.5rem;
+        margin: 1.5rem 1rem 2.5rem;
+    }
+
+    .card-info h3 {
+        font-size: 1.3rem;
+    }
+
+    .main-container {
+        padding: 0 12px;
+    }
+
+    .dashboard-row {
+        margin-bottom: 36px;
+    }
+
+    .closing-section {
+        margin: 20px 14px 40px;
+        padding: 40px 24px;
+        border-radius: 30px;
+    }
+
+    .closing-title {
+        font-size: 1.6rem;
+    }
+
+    .closing-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .closing-stat-sep {
+        width: 40px;
+        height: 1px;
+    }
+}

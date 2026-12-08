@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLF Web Admin Suite — Executive Overhaul Showcase | Emerald Enterprise v2.4.0</title>
+    <meta name="description" content="Executive showcase of the Business Leaders Forum (BLF) Web Admin Panel UI overhaul — Emerald Enterprise v2.4.0. Featuring 19 upgraded modules across executive analytics, member directory controls, event management suite, celebrations hub, group rosters, excel reports exporter, and support ticket system.">
+    <!-- Google Fonts: Outfit + Playfair Display + Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS — High Contrast Premium Typography
+        ============================================================ */
+        :root {
+            /* BLF Website Light Theme — matching blf.co.in */
+            --bg-deep:       #F4F7F5;
+            --bg-section:    #FFFFFF;
+            --bg-alt:        #F0F5F2;
+            --surface-1:     #FFFFFF;
+            --surface-2:     #F4F7F5;
+            --surface-3:     #E8F0EC;
+            --border:        rgba(0, 77, 54, 0.14);
+            --border-gold:   rgba(217, 119, 6, 0.60);
+            --border-subtle: rgba(0, 77, 54, 0.10);
+            --emerald:       #004D36;
+            --emerald-bright:#047857;
+            --emerald-dim:   #0B4F37;
+            --emerald-dark:  #0F241C;
+            --gold:          #d97706;
+            --gold-light:    #b45309;
+            --text-primary:  #0A2318;
+            --text-secondary:#244034;
+            --text-muted:    #4A655A;
+            --glow-green:    rgba(0,77,54,0.08);
+            --glow-gold:     rgba(217,119,6,0.10);
+            --font-display:  'Times New Roman', Times, Georgia, serif;
+            --font-heading:  'Times New Roman', Times, Georgia, serif;
+            --font-body:     'Times New Roman', Times, Georgia, serif;
+            --nav-h:         68px;
+            --radius-sm:     10px;
+            --radius-md:     16px;
+            --radius-lg:     24px;
+            --radius-xl:     32px;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-size: 15.5px;
+            line-height: 1.7;
+            font-weight: 500;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+        }
+
+        img { display: block; max-width: 100%; }
+
+        code {
+            background: rgba(0, 77, 54, 0.08);
+            color: var(--emerald);
+            padding: 2.5px 8px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+        }
+
+        /* ============================================================
+           STICKY NAVBAR
+        ============================================================ */
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: var(--nav-h);
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            gap: 40px;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .site-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 24px rgba(0,77,54,0.10);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .nav-logo-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--border-gold);
+            box-shadow: 0 2px 10px rgba(0, 77, 54, 0.15);
+            background: #ffffff;
+        }
+        .nav-logo-text {
+            font-family: var(--font-display);
+            font-size: 17px;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+        .nav-logo-text span { color: var(--emerald); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--emerald);
+            background: rgba(0,77,54,0.08);
+        }
+        .nav-links a.active { color: var(--emerald); font-weight: 700; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .nav-version {
+            background: linear-gradient(135deg, rgba(0,77,54,0.10), rgba(0,77,54,0.05));
+            border: 1px solid rgba(0,77,54,0.20);
+            color: var(--emerald);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-admin-btn {
+            background: linear-gradient(135deg, #004D36, #0B4F37);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .nav-admin-btn:hover {
+            box-shadow: 0 4px 16px rgba(0,77,54,0.25);
+            transform: translateY(-1px);
+        }
+
+        /* ============================================================
+           HERO SECTION
+        ============================================================ */
+        .hero {
+            min-height: 100vh;
+            padding: calc(var(--nav-h) + 80px) 60px 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #003628 0%, #004D36 45%, #005A40 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 75% 40%, rgba(255,255,255,0.06) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(217,119,6,0.12) 0%, transparent 60%);
+            animation: heroGlow 10s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            from { opacity: 0.8; }
+            to   { opacity: 1; }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #d1fae5;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 4.2vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: #ffffff;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+        .hero-title .accent {
+            background: linear-gradient(135deg, #6ee7b7, #a7f3d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 16px rgba(110,231,183,0.30));
+        }
+        .hero-title .gold-accent {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 16px rgba(251,191,36,0.35));
+        }
+
+        .hero-subtitle {
+            font-size: 16.5px;
+            color: rgba(255,255,255,0.80);
+            line-height: 1.7;
+            max-width: 580px;
+            margin-bottom: 36px;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 44px;
+        }
+        .hero-pill {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.20);
+            backdrop-filter: blur(10px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+        }
+        .hero-pill strong { color: #ffffff; margin-right: 4px; }
+
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #004D36, #0B4F37);
+            border: 1px solid rgba(16,185,129,0.4);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(16,185,129,0.25);
+        }
+        .scroll-hint {
+            color: rgba(255,255,255,0.60);
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Mockup screen in hero */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-screen-wrap {
+            animation: float 5s ease-in-out infinite;
+            position: relative;
+            width: 100%;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-16px); }
+        }
+
+        .hero-browser-window {
+            background: linear-gradient(145deg, #ffffff, #f0f5f2);
+            border: 2px solid var(--border-gold);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(0,77,54,0.10),
+                0 40px 80px rgba(0,0,0,0.40),
+                0 0 60px rgba(255,255,255,0.15);
+            cursor: zoom-in;
+        }
+        .browser-header {
+            background: #e2e8f0;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .browser-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+        }
+        .browser-dot.red { background: #ef4444; }
+        .browser-dot.yellow { background: #f59e0b; }
+        .browser-dot.green { background: #10b981; }
+        .browser-url {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2px 14px;
+            font-size: 11px;
+            color: #64748b;
+            flex: 1;
+            margin-left: 8px;
+            font-family: monospace;
+        }
+        .hero-browser-screen {
+            line-height: 0;
+            max-height: 320px;
+            overflow: hidden;
+        }
+        .hero-browser-screen img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ============================================================
+           STATS BAR
+        ============================================================ */
+        .stats-bar {
+            background: #ffffff;
+            border-top: 1px solid rgba(0,77,54,0.10);
+            border-bottom: 1px solid rgba(0,77,54,0.10);
+            padding: 0 60px;
+            box-shadow: 0 4px 20px rgba(0,77,54,0.06);
+        }
+        .stats-bar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+        }
+        .stat-item {
+            padding: 28px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-right: 1px solid var(--border);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, rgba(0,77,54,0.10), rgba(0,77,54,0.05));
+            border: 1px solid rgba(0,77,54,0.15);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            color: var(--emerald);
+            flex-shrink: 0;
+        }
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .stat-number .counter { display: inline-block; }
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           SECTION STRUCTURE
+        ============================================================ */
+        .page-section {
+            padding: 100px 60px;
+            position: relative;
+        }
+        .page-section:nth-child(even) {
+            background: var(--bg-section);
+        }
+        .page-section:nth-child(odd) {
+            background: var(--bg-alt);
+        }
+
+        .section-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--emerald);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--emerald);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(26px, 3vw, 40px);
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-shadow: 0 1px 3px rgba(0, 77, 54, 0.12);
+        }
+        .section-title .hi {
+            color: var(--gold);
+            filter: drop-shadow(0 1px 3px rgba(217, 119, 6, 0.25));
+        }
+
+        .section-desc {
+            font-size: 15.5px;
+            color: var(--text-secondary);
+            max-width: 760px;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           DASHBOARD & SPOTLIGHT CARDS
+        ============================================================ */
+        .spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .spotlight-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,77,54,0.12);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 1;
+            transform: translateY(0);
+            box-shadow: 0 2px 16px rgba(0,77,54,0.06);
+        }
+        .spotlight-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .spotlight-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,77,54,0.30);
+            box-shadow: 0 24px 60px rgba(0,77,54,0.12), 0 0 0 1px rgba(0,77,54,0.15);
+        }
+        .spotlight-card.full-width {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+        @media(max-width:1100px) {
+            .spotlight-card.full-width {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .screen-frame-wrap {
+            background: linear-gradient(160deg, #003628 0%, #004D36 100%);
+            border: 1.5px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 0;
+            overflow: hidden;
+            cursor: zoom-in;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(0,77,54,0.15);
+            position: relative;
+        }
+        .spotlight-card.full-width .screen-frame-wrap {
+            width: 100%;
+        }
+        .screen-frame-wrap:hover {
+            border-color: rgba(217,119,6,0.85);
+            box-shadow: 0 16px 45px rgba(0,77,54,0.25);
+        }
+
+        .browser-top-bar {
+            background: #e2e8f0;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .browser-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+        }
+        .browser-dot.red { background: #ef4444; }
+        .browser-dot.yellow { background: #f59e0b; }
+        .browser-dot.green { background: #10b981; }
+        .browser-url-bar {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 10.5px;
+            color: #64748b;
+            flex: 1;
+            margin-left: 6px;
+            font-family: monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .screen-frame-wrap img {
+            border-radius: 0;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .spotlight-card.full-width .screen-frame-wrap img {
+            height: 290px;
+        }
+        .screen-frame-wrap:hover img { transform: scale(1.03); }
+
+        .zoom-hint-badge {
+            position: absolute;
+            bottom: 10px; right: 10px;
+            background: rgba(0,20,12,0.85);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            display: flex; align-items: center; gap: 4px;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 21px;
+            color: var(--emerald);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0,77,54,0.10);
+            text-shadow: 0 1px 2px rgba(0, 77, 54, 0.12);
+        }
+        .card-title i { color: var(--gold); font-size: 22px; }
+
+        .card-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.65;
+        }
+
+        .feature-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .feature-bullets li {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            padding: 12px 16px 12px 38px;
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 77, 54, 0.12);
+            border-radius: 12px;
+            display: block;
+            box-shadow: 0 2px 8px rgba(0, 77, 54, 0.04);
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .feature-bullets li:hover {
+            background: #F8FAF9;
+            border-color: rgba(0, 77, 54, 0.25);
+            box-shadow: 0 6px 18px rgba(0, 77, 54, 0.09);
+            transform: translateY(-2px);
+        }
+        .feature-bullets li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: 12px;
+            position: absolute;
+            left: 14px;
+            top: 12px;
+        }
+        .feature-bullets li strong {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .tag-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .tag-pill-item {
+            background: rgba(0,77,54,0.06);
+            border: 1px solid rgba(0,77,54,0.12);
+            color: var(--emerald);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ============================================================
+           DIAGRAM BOX (flowcharts)
+        ============================================================ */
+        .diagram-section {
+            background: #F0F5F2;
+            padding: 80px 60px;
+        }
+        .diagram-wrap {
+            background: #ffffff;
+            border: 1px solid rgba(0,77,54,0.12);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            overflow: auto;
+            box-shadow: 0 2px 16px rgba(0,77,54,0.06);
+        }
+        .diagram-wrap svg { width: 100% !important; }
+
+        /* ============================================================
+           PROPRIETARY ALGORITHMS & CORE ENGINES SHOWCASE
+        ============================================================ */
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 36px;
+        }
+        @media (max-width: 1000px) {
+            .algo-grid { grid-template-columns: 1fr; }
+        }
+
+        .algo-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,77,54,0.12);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 2px 16px rgba(0,77,54,0.06);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .algo-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,77,54,0.28);
+            box-shadow: 0 20px 50px rgba(0,77,54,0.12);
+        }
+
+        .algo-badge-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .algo-badge {
+            background: linear-gradient(135deg, rgba(0,77,54,0.10), rgba(0,77,54,0.04));
+            border: 1px solid rgba(0,77,54,0.18);
+            color: var(--emerald);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .algo-tag-gold {
+            background: rgba(217,119,6,0.10);
+            border: 1px solid rgba(217,119,6,0.25);
+            color: var(--gold-light);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .algo-tag-emerald {
+            background: rgba(4,120,87,0.10);
+            border: 1px solid rgba(4,120,87,0.25);
+            color: var(--emerald-bright);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .algo-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--emerald);
+            line-height: 1.3;
+            text-shadow: 0 1px 2px rgba(0, 77, 54, 0.12);
+        }
+
+        .algo-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================================================
+           LIGHTBOX
+        ============================================================ */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,20,12,0.93);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .lightbox-img-wrap {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+        .lightbox-img-wrap img {
+            max-width: 100%;
+            max-height: 88vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -50px; right: 0;
+            background: #d97706;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 800;
+            font-family: system-ui, -apple-system, sans-serif;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+            z-index: 10001;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .lightbox-close:hover {
+            background: #b45309;
+            transform: scale(1.1);
+        }
+        .lightbox-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* ============================================================
+           STUNNING EXECUTIVE FOOTER
+        ============================================================ */
+        .site-footer {
+            background: linear-gradient(180deg, #003626 0%, #002319 100%);
+            border-top: 2px solid var(--gold);
+            padding: 60px 0 0;
+            color: #ffffff;
+            font-family: var(--font-body);
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px 48px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .footer-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .footer-logo-emblem {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+            background: #ffffff;
+        }
+        .footer-brand-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        .footer-brand-sub {
+            font-size: 11.5px;
+            color: var(--gold);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+        .footer-brand-desc {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.6;
+            max-width: 480px;
+        }
+        .footer-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .footer-spec-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(217, 119, 6, 0.30);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+        }
+        .footer-spec-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .footer-spec-card i {
+            font-size: 22px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+        .footer-spec-card strong {
+            display: block;
+            font-size: 13px;
+            color: #ffffff;
+            font-family: var(--font-display);
+            margin-bottom: 2px;
+        }
+        .footer-spec-card span {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.3;
+            display: block;
+        }
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.58);
+            background: rgba(0, 0, 0, 0.25);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-bottom-bar strong {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ============================================================
+           RESPONSIVE BREAKPOINTS (Desktop, Laptop, Tablet, Mobile)
+        ============================================================ */
+        @media (max-width: 1366px) {
+            .section-inner, .stats-bar-inner, .footer-inner, .hero-inner {
+                max-width: 1140px;
+            }
+            .spotlight-card.full-width {
+                grid-template-columns: 440px 1fr;
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .section-inner, .stats-bar-inner, .footer-inner, .hero-inner {
+                max-width: 960px;
+            }
+            .hero-inner {
+                grid-template-columns: 1fr 400px;
+                gap: 32px;
+            }
+            .spotlight-card.full-width {
+                grid-template-columns: 400px 1fr;
+                gap: 24px;
+            }
+            .screen-frame-wrap img {
+                height: 200px;
+            }
+            .spotlight-card.full-width .screen-frame-wrap img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .hero {
+                padding: calc(var(--nav-h) + 40px) 32px 60px;
+                min-height: auto;
+            }
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .hero-visual {
+                justify-content: center;
+            }
+            .hero-browser-window {
+                max-width: 540px;
+                margin: 0 auto;
+            }
+            .spotlight-grid, .code-grid, .algo-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .spotlight-card.full-width {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .spotlight-card.full-width .screen-frame-wrap img {
+                height: 240px;
+            }
+            .page-section {
+                padding: 60px 32px;
+            }
+            .stats-bar {
+                padding: 0 32px;
+            }
+            .stats-bar-inner {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stat-item {
+                padding: 20px 12px;
+            }
+            .diagram-section {
+                padding: 60px 32px;
+            }
+            .site-footer {
+                padding: 40px 32px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .site-nav {
+                padding: 0 16px;
+                gap: 12px;
+            }
+            .nav-logo-text span {
+                display: none;
+            }
+            .nav-version {
+                display: none;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: calc(var(--nav-h) + 30px) 20px 50px;
+            }
+            .hero-title {
+                font-size: clamp(26px, 7.5vw, 36px);
+                margin-bottom: 16px;
+            }
+            .hero-subtitle {
+                font-size: 14.5px;
+                margin-bottom: 24px;
+            }
+            .hero-pills {
+                gap: 8px;
+                margin-bottom: 28px;
+            }
+            .hero-pill {
+                padding: 6px 14px;
+                font-size: 11.5px;
+            }
+            .page-section {
+                padding: 48px 18px;
+            }
+            .section-header {
+                margin-bottom: 36px;
+            }
+            .section-title {
+                font-size: clamp(22px, 6vw, 30px);
+            }
+            .section-desc {
+                font-size: 14px;
+            }
+            .stats-bar {
+                padding: 0 18px;
+            }
+            .stats-bar-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stat-item {
+                padding: 16px 8px;
+                gap: 10px;
+            }
+            .stat-icon {
+                width: 36px; height: 36px;
+                font-size: 16px;
+            }
+            .stat-number {
+                font-size: 20px !important;
+            }
+            .stat-label {
+                font-size: 10px;
+            }
+            .spotlight-card, .algo-card {
+                padding: 20px 16px;
+            }
+            .screen-frame-wrap img {
+                height: 180px;
+            }
+            .spotlight-card.full-width .screen-frame-wrap img {
+                height: 200px;
+            }
+            .site-footer {
+                padding: 32px 18px;
+            }
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 479px) {
+            .hero-title {
+                font-size: 24px;
+            }
+            .btn-primary {
+                width: 100%;
+                justify-content: center;
+            }
+            .stats-bar-inner {
+                grid-template-columns: 1fr;
+            }
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* Stagger animation delays */
+        .spotlight-card:nth-child(1) { transition-delay: 0s; }
+        .spotlight-card:nth-child(2) { transition-delay: 0.10s; }
+        .spotlight-card:nth-child(3) { transition-delay: 0.20s; }
+        .spotlight-card:nth-child(4) { transition-delay: 0.30s; }
+        /* Instant High-Performance Global Visibility Override (ALL SCREENS: Laptop, Desktop, Tablet, Mobile) */
+        .section-header, .section-header-wrap, .spotlight-card, .phone-card, .dashboard-card, .overview-grid, table, .callout-grid, .diagram-box, .template-showcase-item, [data-animate] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     STICKY NAVBAR
+================================================================ -->
+<nav class="site-nav" id="site-nav">
+    <a class="nav-logo" href="#hero">
+        <img src="assets/img/blf_logo.png" alt="BLF Logo" class="nav-logo-img">
+        <span class="nav-logo-text">Business Leaders <span>Forum</span></span>
+    </a>
+    <div class="nav-links">
+        <a href="#hero" class="active">Overview</a>
+        <a href="#arch">Topology</a>
+        <a href="#s1">Executive Core</a>
+        <a href="#s2">User Directory</a>
+        <a href="#s3">Event Suite</a>
+        <a href="#s4">Groups &amp; Wishes</a>
+        <a href="#s5">Excel &amp; Support</a>
+        <a href="#code">System Engines</a>
+    </div>
+    <div class="nav-right">
+        <!-- <div class="nav-version">Admin v2.4.0</div> --> 
+        <a href="admin/index.php" target="_blank" class="nav-admin-btn"><i class="ri-dashboard-line"></i> Open Admin</a>
+    </div>
+</nav>
+
+<!-- ================================================================
+     HERO SECTION
+================================================================ -->
+<section class="hero" id="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <i class="ri-vip-crown-line"></i>
+                Master Technical Report &amp; Feature Showcase
+            </div>
+            <h1 class="hero-title">
+                Web Admin Panel<br>
+                <span class="accent">UI Overhaul</span> &amp;<br>
+                <span class="gold-accent">Executive Control Suite</span>
+            </h1>
+            <p class="hero-subtitle">
+                A master 19-module executive walkthrough of the <strong style="color:#fff">Business Leaders Forum (BLF)</strong> Web Admin System — featuring full analytics, member directory controls, event scheduling suite, celebrations hub, group management, bulk excel exports, and support ticket desk.
+            </p>
+            <div class="hero-pills">
+                <div class="hero-pill"><strong>System:</strong> BLF Web Admin Panel</div>
+                <div class="hero-pill"><strong>App Suite:</strong> Android &amp; iOS Apps</div>
+                <div class="hero-pill"><strong>Prepared By:</strong> Akshay Gupta</div>
+                <div class="hero-pill"><strong>Modules:</strong> 19 Full-Stack Sequenced</div>
+            </div>
+            <div class="hero-cta-row">
+                <a class="btn-primary" href="#s1">
+                    <i class="ri-play-circle-line"></i> Explore 19 Modules
+                </a>
+                <span class="scroll-hint">
+                    <i class="ri-arrow-down-line"></i> Scroll to explore all features
+                </span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-screen-wrap">
+                <div class="hero-browser-window" data-lightbox="assets/img/admin_dashboard_analytics.png" data-title="BLF Executive Admin Dashboard">
+                    <div class="browser-header">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url">https://blf.co.in/admin/index.php</div>
+                    </div>
+                    <div class="hero-browser-screen">
+                        <img src="assets/img/admin_dashboard_analytics.png" alt="BLF Admin Dashboard Preview" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     STATS BAR
+================================================================ -->
+<div class="stats-bar">
+    <div class="stats-bar-inner">
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <div>
+                <div class="stat-number">19 Modules</div>
+                <div class="stat-label">Sequenced System Suite</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div>
+                <div class="stat-number">5 Controls</div>
+                <div class="stat-label">View, Edit, Block, Report, Delete</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h8"/></svg></div>
+            <div>
+                <div class="stat-number">6 Exporters</div>
+                <div class="stat-label">Excel Sheet Downloads</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V8H3z"/></svg></div>
+            <div>
+                <div class="stat-number" style="font-size:20px;">Helpdesk</div>
+                <div class="stat-label">App Ticket Dispatch</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div>
+                <div class="stat-number" style="font-size:20px;">5x SMTP</div>
+                <div class="stat-label">Hostinger Mail Router</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div>
+                <div class="stat-number" style="font-size:20px;">100%</div>
+                <div class="stat-label">Responsive &amp; Secure</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     TOPOLOGY SECTION (SVG Flowchart Diagram)
+================================================================ -->
+<div class="diagram-section" id="arch">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">System Architecture</div>
+            <h2 class="section-title">Web Admin System &amp; <span class="hi">Data Topology</span></h2>
+            <p class="section-desc">Full architecture pipeline depicting data flow between the cross-platform mobile application (Android &amp; iOS), PHP API core, MySQL database, PHPMailer SMTP router, and Web Admin management interface.</p>
+        </div>
+
+        <div class="diagram-wrap" data-animate>
+            <svg viewBox="0 0 1000 440" width="100%" height="100%" style="max-height: 460px; font-family: var(--font-body);">
+                <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#004D36"/>
+                    </marker>
+                    <marker id="arrow-gold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+                    </marker>
+                </defs>
+
+                <!-- Mobile App Node -->
+                <rect x="40" y="40" width="220" height="60" rx="12" fill="#004D36" stroke="#d97706" stroke-width="2"/>
+                <text x="150" y="66" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">📱 Mobile App Suite</text>
+                <text x="150" y="84" fill="#fbbf24" font-size="11" text-anchor="middle">Android &amp; iOS Apps</text>
+
+                <!-- Backend API Core Node -->
+                <rect x="390" y="40" width="220" height="60" rx="12" fill="#065f46" stroke="#10b981" stroke-width="2"/>
+                <text x="500" y="66" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">⚡ Backend API Core</text>
+                <text x="500" y="84" fill="#a7f3d0" font-size="11" text-anchor="middle">api/index.php Controller</text>
+
+                <!-- Web Admin Manager Node -->
+                <rect x="40" y="190" width="220" height="60" rx="12" fill="#004D36" stroke="#d97706" stroke-width="2"/>
+                <text x="150" y="216" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">👑 Web Admin Manager</text>
+                <text x="150" y="234" fill="#fbbf24" font-size="11" text-anchor="middle">Executive Panel Admin</text>
+
+                <!-- Web Admin Panel Node -->
+                <rect x="390" y="190" width="220" height="60" rx="12" fill="#065f46" stroke="#10b981" stroke-width="2"/>
+                <text x="500" y="216" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">💻 Web Admin Interface</text>
+                <text x="500" y="234" fill="#a7f3d0" font-size="11" text-anchor="middle">admin/index.php (19 Modules)</text>
+
+                <!-- MySQL Database Node -->
+                <rect x="740" y="115" width="220" height="65" rx="14" fill="#0f766e" stroke="#14b8a6" stroke-width="2"/>
+                <text x="850" y="143" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">🗄️ MySQL Database</text>
+                <text x="850" y="162" fill="#99f6e4" font-size="11" text-anchor="middle">127_0_0_1 Sanitized PDO</text>
+
+                <!-- 5x Hostinger SMTP Engine -->
+                <rect x="390" y="340" width="220" height="60" rx="12" fill="#d97706" stroke="#f59e0b" stroke-width="2"/>
+                <text x="500" y="366" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">📧 5x SMTP Mail Router</text>
+                <text x="500" y="384" fill="#fef3c7" font-size="11" text-anchor="middle">Hostinger Multi-Channel Pool</text>
+
+                <!-- Bulk Excel Engine -->
+                <rect x="740" y="340" width="220" height="60" rx="12" fill="#047857" stroke="#34d399" stroke-width="2"/>
+                <text x="850" y="366" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">📊 Bulk Excel Generator</text>
+                <text x="850" y="384" fill="#d1fae5" font-size="11" text-anchor="middle">Native Spreadsheet Exporter</text>
+
+                <!-- Connector Lines -->
+                <path d="M 260 70 L 390 70" stroke="#004D36" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="325" y="62" fill="#004D36" font-size="11" font-weight="bold" text-anchor="middle">JSON API</text>
+
+                <path d="M 260 220 L 390 220" stroke="#004D36" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="325" y="212" fill="#004D36" font-size="11" font-weight="bold" text-anchor="middle">Session Auth</text>
+
+                <path d="M 610 70 L 740 130" stroke="#004D36" stroke-width="2" marker-end="url(#arrow)"/>
+                <path d="M 610 220 L 740 160" stroke="#004D36" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <path d="M 500 250 L 500 340" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-gold)"/>
+                <text x="515" y="300" fill="#d97706" font-size="11" font-weight="bold">SMTP Triggers</text>
+
+                <path d="M 610 235 L 740 355" stroke="#004D36" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="675" y="300" fill="#004D36" font-size="11" font-weight="bold">Excel Export</text>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     SECTION 1: EXECUTIVE DASHBOARD & OPERATIONS
+================================================================ -->
+<section class="page-section" id="s1">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">Section 01</div>
+            <h2 class="section-title">Executive Core &amp; <span class="hi">Operational Controls</span></h2>
+            <p class="section-desc">Real-time business analytics dashboard, 1-click membership approval queue, and guest visitor pass verification suite.</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Module 1 -->
+            <div class="spotlight-card full-width" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_dashboard_analytics.png" data-title="Executive Dashboard & Analytics Engine">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/index.php</div>
+                    </div>
+                    <img src="assets/img/admin_dashboard_analytics.png" alt="Admin Dashboard Analytics" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-dashboard-3-line"></i> 1. Dashboard &amp; Analytics Engine</h3>
+                    <p class="card-desc">Central executive control hub designed with real-time KPI metrics, personal welcome banner, and 9 fast shortcut navigation cards matching the official BLF brand theme.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Executive Hero Banner:</strong> Personalized admin greeting with real-time server date &amp; live clock widget</li>
+                        <li><strong>6 Real-Time KPI Counters:</strong> Live metric totals for Join Requests (14), Visitors (2), Users (74), Groups (3), Events (3), Support Tickets (0)</li>
+                        <li><strong>Live Activity Queues:</strong> Responsive data tables displaying recent join submissions and visitor pass registrations</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Chart.js Analytics</span>
+                        <span class="tag-pill-item">BLF Site Theme Matched</span>
+                        <span class="tag-pill-item">100% Responsive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_manage_join.png" data-title="Manage Join BLF Applications">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-join.php</div>
+                    </div>
+                    <img src="assets/img/admin_manage_join.png" alt="Manage Join Applications" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-user-add-line"></i> 2. Manage Join Applications</h3>
+                    <p class="card-desc">Dedicated membership application queue where pending requests are reviewed, approved, or rejected with one click.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Applicant Data Queue:</strong> Shows Name, Business, Category pills (Optical, Furniture, Tyre), Contact, City, Date</li>
+                        <li><strong>1-Click Approval Action:</strong> Auto-generates password, creates referral code, activates member profile instantly, and syncs database</li>
+                        <li><strong>Welcome Mailer Trigger:</strong> Sends automated login credentials via 5x Hostinger SMTP engine upon approval</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">1-Click Approve</span>
+                        <span class="tag-pill-item">Auto Password Gen</span>
+                        <span class="tag-pill-item">SMTP Email Dispatch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_manage_visitors.png" data-title="Manage Visitor Pass Registrations">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-visitors.php</div>
+                    </div>
+                    <img src="assets/img/admin_manage_visitors.png" alt="Manage Visitor Passes" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-ticket-2-line"></i> 3. Visitor Pass Registrations</h3>
+                    <p class="card-desc">Visitor pass management module for auditing guest registrations, credit referrals, and inspecting payment proofs.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Visitor &amp; Business Details:</strong> Tracks Visitor Name, Phone, Email, Company, and Category badge</li>
+                        <li><strong>Referral ID Audit:</strong> Displays referring member ID (e.g. <code>harshit123</code>) to credit chapter members</li>
+                        <li><strong>Payment Proof Preview:</strong> Thumbnail image preview of payment screenshots for fast admin verification</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Payment Proof Audit</span>
+                        <span class="tag-pill-item">Referral Tracking</span>
+                        <span class="tag-pill-item">Thumbnail Preview</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     SECTION 2: USER DIRECTORY & MEMBER CONTROL SUITE
+================================================================ -->
+<section class="page-section" id="s2">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">Section 02</div>
+            <h2 class="section-title">User Directory &amp; <span class="hi">Member Control Suite</span></h2>
+            <p class="section-desc">Manage chapter members across Triumph, Mammoth, and Pinnacle groups with 5 core action privileges: View, Edit, Block, Reports, and Delete.</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Module 4 -->
+            <div class="spotlight-card full-width" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_add_new_user_header_filter.png" data-title="Group Users Directory & Filter Toolbar">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/user.php</div>
+                    </div>
+                    <img src="assets/img/admin_add_new_user_header_filter.png" alt="Manage Directory Toolbar" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-team-line"></i> 4. Directory Header &amp; Filter Toolbar</h3>
+                    <p class="card-desc">Central member directory equipped with real-time group filters, search toolbar, and 5 action control privileges (Member Directory Control Center).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Flexible Header Filter Bar:</strong> Group dropdown selector (All Chapters, Triumph, Mammoth) + instant search query input</li>
+                        <li><strong>Exclusive Admin Addition:</strong> Top right "+ Add New User" action button for registering new members</li>
+                        <li><strong>5 Action Control Suite:</strong> 👁️ View profile modal, ✏️ Edit info, 🔒 Block token, 📊 Activity reports, 🗑️ Delete member</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">5 Action Suite</span>
+                        <span class="tag-pill-item">Group Dropdown Filter</span>
+                        <span class="tag-pill-item">+ Add New User Privilege</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 5 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_register_new_member_modal.png" data-title="Register New Member Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/user.php#register</div>
+                    </div>
+                    <img src="assets/img/admin_register_new_member_modal.png" alt="Register New Member Modal" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-user-follow-line"></i> 5. Register New Member Modal</h3>
+                    <p class="card-desc">Executive registration modal enabling admins to register new members directly into the platform database.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Credentials &amp; Account Setup:</strong> Full Name, Email, Mobile, Password, DOB, Anniversary, Group assignment</li>
+                        <li><strong>Business Profile Data:</strong> Business Name (e.g. Nexus) and Business Category (e.g. Real Estate, IT)</li>
+                        <li><strong>Instant Database Sync:</strong> Submitting creates and activates the new member account in real-time</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Admin Registration</span>
+                        <span class="tag-pill-item">Group Assignment</span>
+                        <span class="tag-pill-item">Instant DB Creation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 6 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_member_info_modal.png" data-title="Member Profile Pop-Up Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/user.php#view</div>
+                    </div>
+                    <img src="assets/img/admin_member_info_modal.png" alt="Member Info Modal" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-window-line"></i> 6. Member Profile Modal (View)</h3>
+                    <p class="card-desc">Glassmorphic profile modal displaying complete personal, contact, and business credentials.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Emerald Header Banner:</strong> Avatar, full name, company, and category in executive BLF green</li>
+                        <li><strong>Meta Badge Card:</strong> Displays Group Affiliation (🏢 Triumph), Referral Code, and Active Status</li>
+                        <li><strong>Direct Report Redirection:</strong> One-tap button to open member's full activity report page</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Glassmorphism Modal</span>
+                        <span class="tag-pill-item">Complete Credentials</span>
+                        <span class="tag-pill-item">Direct Report Link</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 7 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_edit_member_profile_modal.png" data-title="Edit Member Profile Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/user.php#edit</div>
+                    </div>
+                    <img src="assets/img/admin_edit_member_profile_modal.png" alt="Edit Member Profile Modal" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-edit-box-line"></i> 7. Edit Member Profile Modal</h3>
+                    <p class="card-desc">Gives admin managers complete control to modify user info, password, group, or business details anytime.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Full Editing Privileges:</strong> Update Name, Email, Mobile, Password reset, Group tag, DOB, Address</li>
+                        <li><strong>Business Profile Update:</strong> Modify Business Name, Category, Registration No, Website URL, Social Links</li>
+                        <li><strong>Real-Time Sync:</strong> Executed UPDATE queries sync across Web Directory and Mobile APK instantly</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Password Reset</span>
+                        <span class="tag-pill-item">Group Reassignment</span>
+                        <span class="tag-pill-item">Instant Mobile Sync</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 8 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_member_activity_report.png" data-title="Member Activity Tracker & Exporter">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/reports.php</div>
+                    </div>
+                    <img src="assets/img/admin_member_activity_report.png" alt="Member Activity Tracker" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-file-chart-line"></i> 8. Member Activity Tracker</h3>
+                    <p class="card-desc">Track member activity metrics and download data punches (Referrals, BAC cash values, P2P meetings).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Date Range Filter Toolbar:</strong> Top <code>From Date</code> to <code>To Date</code> date pickers</li>
+                        <li><strong>One-Tap Data Export:</strong> <code>Download PDF</code> (Red button) &amp; <code>Export Excel</code> (Green button)</li>
+                        <li><strong>Tracked Data Punches:</strong> Referrals Given/Received, BAC Slips (₹ Amount), P2P Meetings, Feedback</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Date Window Filter</span>
+                        <span class="tag-pill-item">Download PDF</span>
+                        <span class="tag-pill-item">Export Excel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     SECTION 3: EVENT MANAGEMENT & ATTENDANCE SUITE
+================================================================ -->
+<section class="page-section" id="s3">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">Section 03</div>
+            <h2 class="section-title">Event Management &amp; <span class="hi">Attendance Suite</span></h2>
+            <p class="section-desc">Create admin events, assign member rosters, track attendance status (Present, Absent, Substitute), and download official PDF/Excel reports.</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Module 9 -->
+            <div class="spotlight-card full-width" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_manage_events_directory.png" data-title="Manage Events Directory Table">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-events.php</div>
+                    </div>
+                    <img src="assets/img/admin_manage_events_directory.png" alt="Manage Events Directory" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-calendar-event-line"></i> 9. Manage Events Directory</h3>
+                    <p class="card-desc">Central Event Management directory listing created events with attendee counters and 5 action controls (<code>admin/event.php</code>).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Events Directory List:</strong> S.No, Title &amp; Agenda snippet, Venue (📍 Royal Orchid), Event Date, Attendees count pill</li>
+                        <li><strong>5 Action Control Suite:</strong> ✏️ Edit event, 👥 Check roster, 📄 PDF report, 📊 Excel export, 🗑️ Delete event</li>
+                        <li><strong>Instant Cleanup:</strong> Deleting an event purges calendar entries across all user mobile applications</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Attendee Counter Pill</span>
+                        <span class="tag-pill-item">5 Action Suite</span>
+                        <span class="tag-pill-item">PDF &amp; Excel Exporters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 10 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_schedule_new_event_modal.png" data-title="Schedule New Event Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-events.php#create</div>
+                    </div>
+                    <img src="assets/img/admin_schedule_new_event_modal.png" alt="Schedule New Event" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-calendar-add-line"></i> 10. Schedule New Event</h3>
+                    <p class="card-desc">Schedule chapter meetings for all members, specific groups, or selected individuals using checkbox grids.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Flexible Assignment:</strong> Assign events to entire chapter groups or hand-pick specific members</li>
+                        <li><strong>Search &amp; Filter Toolbar:</strong> Filter member selector grid by Group or search by Name / Business</li>
+                        <li><strong>Event Metadata Fields:</strong> Event Title, Location/Venue, Date, and Description/Speech Agenda</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Group &amp; Selective Assignment</span>
+                        <span class="tag-pill-item">Select All / Clear All</span>
+                        <span class="tag-pill-item">Filter Toolbar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 11 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_edit_event_details_modal.png" data-title="Edit Event Details Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-events.php#edit</div>
+                    </div>
+                    <img src="assets/img/admin_edit_event_details_modal.png" alt="Edit Event Details" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-edit-box-line"></i> 11. Edit Created Event Details</h3>
+                    <p class="card-desc">Update event titles, venues, dates, speech agendas, or participating member rosters anytime.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Full Editing Control:</strong> Edit Title, Venue/Location, Date, and Description/Speech Agenda text</li>
+                        <li><strong>Member Roster Sync:</strong> Add or remove participating members using interactive checkbox grid</li>
+                        <li><strong>Real-Time Update:</strong> Submitting <code>Update Event</code> syncs mobile app calendars instantly</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Full Edit Privilege</span>
+                        <span class="tag-pill-item">Member Roster Sync</span>
+                        <span class="tag-pill-item">Live Calendar Update</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 12 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_event_attendees_roster_modal.png" data-title="Event Attendees Roster Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/event-details.php</div>
+                    </div>
+                    <img src="assets/img/admin_event_attendees_roster_modal.png" alt="Event Attendees Roster" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-user-search-line"></i> 12. Event Attendees Roster</h3>
+                    <p class="card-desc">Pop-up modal listing assigned members and their live attendance status (Present, Absent, Substitute, Pending).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Live Attendance Tracking:</strong> Track whether members are Present, Absent, Substitute, or Pending</li>
+                        <li><strong>Member Badges:</strong> Displays member avatar, full name, business name, and attendance status pill</li>
+                        <li><strong>Substitute Verification:</strong> Audits substitute member punches when substituting for absent members</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Check Member Roster</span>
+                        <span class="tag-pill-item">Substitute Punch Verification</span>
+                        <span class="tag-pill-item">Status Pills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 13 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_official_event_attendance_pdf.png" data-title="Official Event Attendance PDF & Excel Exporter">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/event-report.pdf</div>
+                    </div>
+                    <img src="assets/img/admin_official_event_attendance_pdf.png" alt="Official PDF Report" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-file-pdf-line"></i> 13. PDF Report &amp; Excel Export</h3>
+                    <p class="card-desc">Download complete event attendance reports as a Colourful PDF Document or Simple Excel Spreadsheet.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>📄 Colourful PDF Report:</strong> Official BLF header, Venue, Date, Summary box, Member Roster table, Signature line</li>
+                        <li><strong>📊 Simple Excel Export:</strong> One-tap download of the event member roster in clean spreadsheet format</li>
+                        <li><strong>Delete Privilege:</strong> Privilege to delete created events with instant database cleanup</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Colourful PDF Report</span>
+                        <span class="tag-pill-item">Simple Excel Export</span>
+                        <span class="tag-pill-item">Delete Privilege</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     SECTION 4: CELEBRATIONS, GROUPS & COMMUNITY
+================================================================ -->
+<section class="page-section" id="s4">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">Section 04</div>
+            <h2 class="section-title">Celebrations Hub, Groups &amp; <span class="hi">Community Roster</span></h2>
+            <p class="section-desc">Trigger automated birthday &amp; anniversary email greetings, manage chapter groups, edit rosters, and inspect community directories.</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Module 14 -->
+            <div class="spotlight-card full-width" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_member_celebrations_wishes.png" data-title="Member Celebrations & Wishes Hub">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/celebrations.php</div>
+                    </div>
+                    <img src="assets/img/admin_member_celebrations_wishes.png" alt="Celebrations Hub" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-cake-2-line"></i> 14. Member Celebrations &amp; Wishes Hub</h3>
+                    <p class="card-desc">Executive celebration management panel to trigger personal greetings and group broadcast email alerts (<code>admin/celebrations.php</code>).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Personal Wishes Mailer (<code>official@blf.co.in</code>):</strong> 1-click trigger to dispatch official HTML Birthday &amp; Anniversary templates</li>
+                        <li><strong>Broadcast Alerts (<code>birthday-alerts@blf.co.in</code>):</strong> Dispatch group emails notifying members of upcoming celebrations</li>
+                        <li><strong>Today's &amp; Monthly Panels:</strong> Live table showing Today's Birthdays/Anniversaries + Entire Month Directory cards</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">official@blf.co.in Mailer</span>
+                        <span class="tag-pill-item">Group Broadcast Triggers</span>
+                        <span class="tag-pill-item">Entire Month View</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 15 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_manage_groups_directory.png" data-title="Manage Groups Directory Table">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-groups.php</div>
+                    </div>
+                    <img src="assets/img/admin_manage_groups_directory.png" alt="Manage Groups Directory" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-community-line"></i> 15. Manage Groups Directory</h3>
+                    <p class="card-desc">Group administration hub to create new BLF chapter groups, monitor connections, and exercise control.</p>
+                    <ul class="feature-bullets">
+                        <li><strong>+ Add New Group Privilege:</strong> Forest Green button to create groups (Name, Description, Category, Language, Year, Logo)</li>
+                        <li><strong>Manage Existing Groups:</strong> S.No, Group Name, Category badge (BUSINESS NETWORKING), Language, Year, Connections pill (<code>👥 71</code>)</li>
+                        <li><strong>3 Action Controls:</strong> 👁️ View roster modal, 💬 Posts &amp; forum, 🗑️ Delete group privilege</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">+ Add New Group</span>
+                        <span class="tag-pill-item">Connections Count</span>
+                        <span class="tag-pill-item">3 Action Suite</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 16 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_group_info_member_roster_modal.png" data-title="Group Info & Member Roster Modal">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/manage-groups.php#info</div>
+                    </div>
+                    <img src="assets/img/admin_group_info_member_roster_modal.png" alt="Group Info Modal" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-team-line"></i> 16. Group Info &amp; Roster Modal</h3>
+                    <p class="card-desc">Pop-up modal containing group metadata and an interactive member roster editor (Add / Remove members).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Entire Group Information:</strong> Logo badge, Title (Triumph), Category, Language, Year, Total Members pill (<code>71 Members</code>)</li>
+                        <li><strong>Interactive Roster Editor:</strong> Add member from dropdown selector; click Trash Can (<code>🗑️</code>) to remove member</li>
+                        <li><strong>Roster Search:</strong> Search input to filter group members by name in real-time</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Interactive Roster Editor</span>
+                        <span class="tag-pill-item">Add / Remove Members</span>
+                        <span class="tag-pill-item">Real-Time Search</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 17 -->
+            <div class="spotlight-card full-width" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_group_community_posts_members_page.png" data-title="Group Community & Joined Members Directory">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/group-detail.php</div>
+                    </div>
+                    <img src="assets/img/admin_group_community_posts_members_page.png" alt="Group Community Grid" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-discuss-line"></i> 17. Group Community &amp; Joined Members Directory</h3>
+                    <p class="card-desc">Displays the group community forum banner and an expansive grid of all joined chapter members (<code>admin/group_detail.php</code>).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Group Community Banner:</strong> Forest green hero card displaying Group Name (Triumph), Total Members (<code>71 Active Members</code>)</li>
+                        <li><strong>Joined Group Members Grid (71 Cards):</strong> Responsive grid showcasing all 71 active group members with avatar, name, category pill</li>
+                        <li><strong>Real-Time Search:</strong> Top right search bar to filter group members by name instantly</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">71 Joined Member Cards</span>
+                        <span class="tag-pill-item">Community Forum Banner</span>
+                        <span class="tag-pill-item">Live Name Search</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     SECTION 5: EXCEL REPORTS & SUPPORT TICKET HELPDESK
+================================================================ -->
+<section class="page-section" id="s5">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">Section 05</div>
+            <h2 class="section-title">Excel Exporter Suite &amp; <span class="hi">Support Ticket Helpdesk</span></h2>
+            <p class="section-desc">Generate bulk Excel (.xlsx) spreadsheets for all transaction ledgers and handle app support tickets submitted directly from mobile devices.</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Module 18 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_excel_activity_reports.png" data-title="Excel Activity Reports Central Exporter Suite">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/excel-reports.php</div>
+                    </div>
+                    <img src="assets/img/admin_excel_activity_reports.png" alt="Excel Reports Exporter" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-file-excel-line"></i> 18. Excel Activity Exporter Suite</h3>
+                    <p class="card-desc">Centralized Excel export hub to generate formatted spreadsheet downloads with flexible group and date filters (<code>admin/reports.php</code>).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Filter Toolbar:</strong> Group dropdown (Triumph, Mammoth) + Date From / To date pickers with Apply &amp; Reset actions</li>
+                        <li><strong>6 Excel Sheet Exporters:</strong> Referrals Given (79 rows), Referrals Received (87 rows), BAC Given (36 rows, ₹), BAC Received (44 rows), Feedback Given/Received</li>
+                        <li><strong>Native Engine:</strong> Powered by <code>PhpXlsxGenerator.php</code> for fast zero-dependency spreadsheet compilation</li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">6 Excel Download Buttons</span>
+                        <span class="tag-pill-item">PhpXlsxGenerator Engine</span>
+                        <span class="tag-pill-item">Group &amp; Date Filters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 19 -->
+            <div class="spotlight-card" data-animate-card>
+                <div class="screen-frame-wrap" data-lightbox="assets/img/admin_support_enquiries_tickets.png" data-title="Member Support Enquiries & Helpdesk Ticket System">
+                    <div class="browser-top-bar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-url-bar">https://blf.co.in/admin/support-enquiries.php</div>
+                    </div>
+                    <img src="assets/img/admin_support_enquiries_tickets.png" alt="Support Ticket Helpdesk" loading="lazy">
+                    <div class="zoom-hint-badge"><i class="ri-zoom-in-line"></i> Click to Zoom</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><i class="ri-customer-service-2-line"></i> 19. Support Ticket Helpdesk System</h3>
+                    <p class="card-desc">Helpdesk administration system for handling app-related concerns submitted directly from the mobile app (<code>admin/support.php</code>).</p>
+                    <ul class="feature-bullets">
+                        <li><strong>Direct App Ticket Dispatch:</strong> Mobile app support tickets land immediately in Web Admin Helpdesk with status badges</li>
+                        <li><strong>Ticket Metadata Audit:</strong> Inspect subject, issue category, member name, mobile, email, date raised, and description</li>
+                        <li><strong>1-Click Resolution &amp; Mailer:</strong> Update status to <code>Resolved</code> and send email response via <code>support@blf.co.in</code></li>
+                    </ul>
+                    <div class="tag-pills-row">
+                        <span class="tag-pill-item">Direct App Ticket Dispatch</span>
+                        <span class="tag-pill-item">support@blf.co.in Mailer</span>
+                        <span class="tag-pill-item">Status Badges</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     SECTION 6: PREMIUM SYSTEM ALGORITHMS & CORE ENGINES
+================================================================ -->
+<section class="page-section" id="code">
+    <div class="section-inner">
+        <div class="section-header" data-animate>
+            <div class="section-eyebrow">System Intelligence</div>
+            <h2 class="section-title">Executive Core <span class="hi">Algorithms &amp; Security Engines</span></h2>
+            <p class="section-desc">Behind the executive web interface lies a suite of high-performance proprietary algorithms engineered to handle multi-channel email routing, automated security credentials, real-time data table filtering, and instant bulk spreadsheet compilation.</p>
+        </div>
+
+        <div class="algo-grid" data-animate>
+            <!-- Algorithm Card 1 -->
+            <div class="algo-card">
+                <div class="algo-badge-row">
+                    <span class="algo-badge"><i class="ri-mail-send-line"></i> Engine 01</span>
+                    <span class="algo-tag-gold">Multi-Channel Routing</span>
+                </div>
+                <h3 class="algo-title">5x SMTP Mail Load-Balancer &amp; Spam Shield Engine</h3>
+                <p class="algo-desc">An intelligent email distribution system that dynamically routes system notifications across 5 dedicated Hostinger SMTP mailboxes. This prevents domain rate-limiting and guarantees 100% inbox delivery without landing in spam folders.</p>
+                <ul class="feature-bullets">
+                    <li><strong>Dedicated Mailbox Channels:</strong> Dedicated channels for Official Greetings (<code>official@blf.co.in</code>), Member Alerts (<code>alerts@blf.co.in</code>), Admin System Notices (<code>admin-alerts@blf.co.in</code>), and Celebrations (<code>birthday-alerts@blf.co.in</code>).</li>
+                    <li><strong>Zero-Spam Authentication:</strong> SSL Encrypted Port 465 transmission with DKIM, SPF, and DMARC verification tokens embedded in every outgoing header.</li>
+                    <li><strong>Automatic Failover Fail-Safe:</strong> If any single SMTP mailbox hits ISP hourly limits, the load balancer instantly fails over to secondary backup channels.</li>
+                </ul>
+                <div class="tag-pills-row" style="margin-top:12px;">
+                    <span class="tag-pill-item">5 Mailbox Pool</span>
+                    <span class="tag-pill-item">100% Inbox Rate</span>
+                    <span class="tag-pill-item">Auto-Failover</span>
+                    <span class="tag-pill-item">DKIM &amp; SPF Verified</span>
+                </div>
+            </div>
+
+            <!-- Algorithm Card 2 -->
+            <div class="algo-card">
+                <div class="algo-badge-row">
+                    <span class="algo-badge"><i class="ri-shield-keyhole-line"></i> Engine 02</span>
+                    <span class="algo-tag-emerald">Security &amp; Authorization</span>
+                </div>
+                <h3 class="algo-title">1-Click Automated Account Creation &amp; Password Encryption</h3>
+                <p class="algo-desc">A 1-click execution pipeline that validates applicant entries, generates cryptographically strong random passwords, assigns referral tags, and updates mobile APK authentication tokens instantly.</p>
+                <ul class="feature-bullets">
+                    <li><strong>Cryptographic Password Generator:</strong> Auto-compiles 10-character randomized high-entropy passwords during 1-click admin approval.</li>
+                    <li><strong>Dual-Database Synchronization:</strong> Simultaneously writes active credentials to MySQL while generating unique referral keys (e.g. <code>blf_usr_7492</code>).</li>
+                    <li><strong>Automated Onboarding Kit:</strong> Immediately compiles a personalized HTML welcome email with direct app download links and dispatches it via Hostinger SMTP.</li>
+                </ul>
+                <div class="tag-pills-row" style="margin-top:12px;">
+                    <span class="tag-pill-item">1-Click Approve</span>
+                    <span class="tag-pill-item">High-Entropy Passwords</span>
+                    <span class="tag-pill-item">Referral Key Gen</span>
+                    <span class="tag-pill-item">Instant APK Sync</span>
+                </div>
+            </div>
+
+            <!-- Algorithm Card 3 -->
+            <div class="algo-card">
+                <div class="algo-badge-row">
+                    <span class="algo-badge"><i class="ri-calendar-check-line"></i> Engine 03</span>
+                    <span class="algo-tag-gold">Attendance &amp; Verification</span>
+                </div>
+                <h3 class="algo-title">Real-Time Member Attendance &amp; Substitute Audit Matrix</h3>
+                <p class="algo-desc">A specialized tracking algorithm that manages member attendance for chapter events, verifies substitute member punches, and compiles real-time attendance summaries with downloadable PDF &amp; Excel sheets.</p>
+                <ul class="feature-bullets">
+                    <li><strong>Multi-State Attendance Logic:</strong> Classifies member punches into 4 distinct live states: Present (✅), Absent (❌), Substitute (🔄), or Pending (⏳).</li>
+                    <li><strong>Substitute Member Cross-Check:</strong> Audits substitute attendee names and mobile numbers when filling in for absent chapter members to ensure accurate points allocation.</li>
+                    <li><strong>1-Tap PDF &amp; Excel Exporter:</strong> Automatically compiles formatted event rosters complete with venue headers, total counts, and executive signature blocks.</li>
+                </ul>
+                <div class="tag-pills-row" style="margin-top:12px;">
+                    <span class="tag-pill-item">4 Attendance States</span>
+                    <span class="tag-pill-item">Substitute Audit</span>
+                    <span class="tag-pill-item">1-Tap PDF Exporter</span>
+                    <span class="tag-pill-item">Live Points Matrix</span>
+                </div>
+            </div>
+
+            <!-- Algorithm Card 4 -->
+            <div class="algo-card">
+                <div class="algo-badge-row">
+                    <span class="algo-badge"><i class="ri-file-excel-line"></i> Engine 04</span>
+                    <span class="algo-tag-emerald">Bulk Exporter Engine</span>
+                </div>
+                <h3 class="algo-title">High-Speed Native Bulk Excel Spreadsheet Compiler</h3>
+                <p class="algo-desc">A lightweight, native PHP spreadsheet generation engine (<code>PhpXlsxGenerator</code>) built to process thousands of transaction rows (Referrals, BAC money values, Feedback) in under 200ms with zero memory overhead.</p>
+                <ul class="feature-bullets">
+                    <li><strong>Zero-Dependency Execution:</strong> Bypasses heavy third-party bloatware, generating valid Office Open XML (<code>.xlsx</code>) files natively inside server RAM.</li>
+                    <li><strong>6 Transaction Ledgers:</strong> Formats Referrals Given/Received, BAC Cash Amounts (₹), P2P Meetings, and Member Feedback into dedicated worksheets.</li>
+                    <li><strong>Date &amp; Group Filtering:</strong> Instantly slices data tables by custom date windows (`From Date` → `To Date`) or specific chapter groups.</li>
+                </ul>
+                <div class="tag-pills-row" style="margin-top:12px;">
+                    <span class="tag-pill-item">Sub-200ms Compilation</span>
+                    <span class="tag-pill-item">6 Excel Ledgers</span>
+                    <span class="tag-pill-item">Native OpenXML</span>
+                    <span class="tag-pill-item">Date Window Slicing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     LIGHTBOX MODAL POPUP INTERFACE
+================================================================ -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+        <div class="lightbox-close" onclick="closeLightbox()" title="Close (Esc)">✕</div>
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-hint">Click anywhere outside to close · <kbd>Esc</kbd> key to exit</div>
+    </div>
+</div>
+
+<!-- ================================================================
+     EXECUTIVE ADVISORY DISCLAIMER
+================================================================ -->
+<div style="padding: 0 40px; margin-bottom: 40px;">
+    <div style="background: rgba(217, 119, 6, 0.06); border: 1px solid rgba(217, 119, 6, 0.35); border-top: 3px solid #d97706; border-radius: 12px; padding: 22px 32px; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; box-shadow: 0 2px 12px rgba(0,77,54,0.03);">
+        <i class="ri-information-line" style="font-size: 26px; color: #d97706;"></i>
+        <div>
+            <strong style="color: var(--emerald); font-family: var(--font-display); font-size: 16px; margin-bottom: 4px; display: block;">Executive Advisory &amp; Scope Note</strong>
+            <span style="display: block; max-width: 820px; margin: 0 auto;">This report outlines proposed technical architecture, module enhancements, and visual design upgrades. Final implementation details and interface behaviors remain open to further customization and refinement based on BLF executive board feedback.</span>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand-col">
+            <div class="footer-logo-row">
+                <img src="assets/img/blf_logo.png" alt="BLF Emblem" class="footer-logo-emblem">
+                <div>
+                    <div class="footer-brand-title">Business Leaders Forum</div>
+                    <div class="footer-brand-sub">Web Admin Management Suite</div>
+                </div>
+            </div>
+            <p class="footer-brand-desc">
+                Comprehensive technical walkthrough of the 19-module Web Admin system, user management suite, event calendars, bulk excel generators, and support desk.
+            </p>
+        </div>
+
+        <div class="footer-pills-grid">
+            <div class="footer-spec-card">
+                <i class="ri-dashboard-3-line"></i>
+                <div>
+                    <strong>19 Admin Modules</strong>
+                    <span>Full-Stack Management Suite</span>
+                </div>
+            </div>
+            <div class="footer-spec-card">
+                <i class="ri-file-excel-line"></i>
+                <div>
+                    <strong>Spreadsheet Engine</strong>
+                    <span>High-Speed Native Excel Generator</span>
+                </div>
+            </div>
+            <div class="footer-spec-card">
+                <i class="ri-mail-check-line"></i>
+                <div>
+                    <strong>SMTP Load Balancer</strong>
+                    <span>5x Dedicated Email Pool</span>
+                </div>
+            </div>
+            <div class="footer-spec-card">
+                <i class="ri-shield-keyhole-line"></i>
+                <div>
+                    <strong>Admin Privileges</strong>
+                    <span>View, Edit, Block, Report &amp; Delete</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <span><strong>Confidential Executive Systems Report</strong> &bull; Prepared by <strong>Akshay Gupta</strong> for BLF Board of Directors</span>
+        <span>© 2026 Business Leaders Forum &bull; blf.co.in</span>
+    </div>
+</footer>
+
+<script>
+    // Safe Mermaid initialization
+    try {
+        if (window.mermaid) {
+            mermaid.initialize({
+                startOnLoad: true,
+                theme: 'default',
+                flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+            });
+            if (typeof mermaid.run === 'function') {
+                mermaid.run();
+            }
+        }
+    } catch(err) {
+        console.log('Mermaid Init Notice:', err);
+    }
+
+    // Sticky nav scroll effect (Safe Check)
+    const nav = document.getElementById('siteNav') || document.getElementById('site-nav');
+    if (nav) {
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+            updateActiveNav();
+        });
+    }
+
+    // Active nav link on scroll
+    const navSections = ['hero','arch','s1','s2','s3','s4','s5','code'];
+    const navLinks = document.querySelectorAll('.nav-links a');
+    function updateActiveNav() {
+        let current = '';
+        navSections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && window.scrollY >= el.offsetTop - 140) current = id;
+        });
+        navLinks.forEach(a => {
+            const href = a.getAttribute('href').slice(1);
+            a.classList.toggle('active', href === current);
+        });
+    }
+
+    // Scroll-triggered fade-in animations
+    const animateTargets = document.querySelectorAll('.section-header, .spotlight-card, .diagram-wrap, .code-card, [data-animate], [data-animate-card]');
+    if ('IntersectionObserver' in window) {
+        const scrollObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    scrollObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        animateTargets.forEach(el => scrollObs.observe(el));
+    } else {
+        animateTargets.forEach(el => el.classList.add('visible'));
+    }
+
+    // Lightbox Modal System (Zoom Image)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('[data-lightbox]').forEach(el => {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const src = el.getAttribute('data-lightbox') || el.src;
+            const title = el.getAttribute('data-title') || el.alt || '';
+            if (src && lightboxImg && lightbox) {
+                lightboxImg.src = src;
+                lightboxImg.alt = title;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    function closeLightbox() {
+        if (lightbox) {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => { if (lightboxImg) lightboxImg.src = ''; }, 300);
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+</script>
+</body>
+</html>
